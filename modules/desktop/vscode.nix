@@ -106,6 +106,17 @@
             "window.customTitleBarVisibility" = "never";
             "editor.stickyScroll.enabled" = false;
             "git.openRepositoryInParentFolders" = "always";
+            "vim.hlsearch"= true;
+            "vim.smartRelativeLine"= true;
+            "vim.useSystemClipboard"= true;
+            "vim.handleKeys"= {
+                "<C-b>"= false;
+                "<C-j>"= false;
+                "<C-k>"= false;
+                "<C-d>"= true;
+                "<C-s>"= false;
+                "<C-z>"= false;
+            };
           };
           extensions = with pkgs.vscode-extensions; [
             vscodevim.vim
