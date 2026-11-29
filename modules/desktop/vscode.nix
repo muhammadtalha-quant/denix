@@ -1,6 +1,10 @@
 {
   desktop.vscode.homeManager =
-    { config, lib, pkgs, ... }:
+    {
+      lib,
+      pkgs,
+      ...
+    }:
      let
       pluginDRV = pkgs.vimPlugins.friendly-snippets;
       snippetsJSON = (lib.fromJSON (lib.readFile "${pluginDRV}/package.json")).contributes.snippets;
@@ -228,8 +232,5 @@
           ];
         };
       };
-      xdg.configFile."Code/User/keybindings.json".source =
-        config.lib.file.mkOutOfStoreSymlink
-          "${config.home.homeDirectory}/denix/modules/desktop/_dotfiles/Code/keybindings.json";
         };
     }
