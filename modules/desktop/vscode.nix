@@ -110,6 +110,7 @@
           extensions = with pkgs.vscode-extensions; [
             vscodevim.vim
             mkhl.direnv
+            jnoortheen.nix-ide
             pkief.material-icon-theme
             pkief.material-product-icons
           ];
