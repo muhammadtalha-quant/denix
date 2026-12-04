@@ -37,7 +37,7 @@
                 type = "chassis";
               }
               {
-                format = "{2}";
+                format = "{3}";
                 key = "   OS";
                 keyColor = "red";
                 type = "os";
