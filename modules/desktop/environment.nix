@@ -1,7 +1,7 @@
 {
   desktop.environment = {
     nixos.environment.sessionVariables = {
-      EDITOR = "nvim";
+      EDITOR = "vim";
       VISUAL = "code";
       GTK_IM_MODULE = "simple";
       QT_QPA_PLATFORM = "wayland";
