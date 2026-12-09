@@ -81,8 +81,7 @@
               extraArgs = "--keep 3 --keep-since 5d";
             };
           };
-          vim.enable = true;
-        };
+        programs.vim.enable = true;
         environment = {
           sessionVariables = {
             LANG = "en_US.UTF-8";
