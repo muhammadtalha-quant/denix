@@ -1,11 +1,5 @@
 {
   desktop.vcs = { user }: {
-    nixos = { pkgs, ... }: {
-      programs = {
-        gnupg.agent.pinentryPackage = pkgs.pinentry-gnome3;
-        seahorse.enable = true;
-      };
-    };
     homeManager = { pkgs, ... }: {
       home.packages = [ pkgs.gh ];
       programs = {
@@ -16,10 +10,10 @@
         git = {
           enable = true;
           signing = {
-            key = user.publicGPGKey;
-            format = "openpgp";
+            key = user.publicSSHKey;
+            format = "ssh";
             signByDefault = true;
-            signer = "${pkgs.gnupg}/bin/gpg2";
+            signer = "${pkgs.openssh}/bin/ssh-keygen";
           };
           settings = {
             init = {

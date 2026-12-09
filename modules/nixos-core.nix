@@ -72,18 +72,7 @@
           enableAllFirmware = true;
           enableAllHardware = true;
         };
-        programs = {
-          gnupg = {
-            agent = {
-              enable = true;
-              enableSSHSupport = true;
-              settings = {
-                default-cache-ttl = 43200;
-                max-cache-ttl = 43200;
-              };
-            };
-          };
-          nh = {
+        programs.nh = {
             enable = true;
             flake = host.flakePath;
             clean = {
