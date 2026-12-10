@@ -1,6 +1,6 @@
 {
-  desktop.services = {
-    nixos = {
+  desktop.services = { host, user }: {
+    nixos = { lib, ... }: {
       services = {
         power-profiles-daemon.enable = true;
         upower.enable = true;
@@ -14,14 +14,26 @@
           alsa.support32Bit = true;
           pulse.enable = true;
         };
-        displayManager.ly.enable = true;
+        displayManager.noctalia-greeter = {
+          enable = true;
+          cursorTheme = {
+            inherit (user.cursor) name;
+            inherit (user.cursor) package;
+          };
+          settings = {
+            cursor = {
+              inherit (user.cursor) size;
+            };
+            keyboard.layout = lib.toLower (builtins.substring 3 2 host.langLocale);
+          };
+        };
         libinput.enable = true;
         pcscd.enable = true;
       };
       programs.seahorse.enable = true;
       security = {
         rtkit.enable = true;
-        pam.services.ly = {
+        pam.services.greetd = {
           enableGnomeKeyring = true;
           fprintAuth = true;
         };
