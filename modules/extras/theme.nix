@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  extras.theme = user: theme: {
+  extras.theme = theme: {
     nixos =
       {
         pkgs,
@@ -95,7 +95,11 @@
               else
                 null;
           };
-          inherit (user) cursor;
+          cursor = {
+            name = "Bibata-Modern-Ice";
+            package = pkgs.bibata-cursors;
+            size = 26;
+          };
         };
       };
     homeManager.stylix.targets = {

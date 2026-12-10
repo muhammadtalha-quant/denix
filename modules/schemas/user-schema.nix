@@ -22,25 +22,6 @@
         type = lib.types.nullOr lib.types.str;
         default = null;
       };
-      cursor = lib.mkOption {
-        type = lib.types.submodule {
-          options = {
-            name = lib.mkOption {
-              type = lib.types.str;
-              default = null;
-            };
-            package = lib.mkOption {
-              type = lib.types.package;
-              default = null;
-            };
-            size = lib.mkOption {
-              type = lib.types.int;
-              default = null;
-            };
-          };
-        };
-        default = { };
-      };
     };
   };
 }
