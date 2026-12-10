@@ -1,5 +1,5 @@
 {
-  den.aspects.nixos-core = { host, ... }: {
+  den.aspects.nixos-core = { host }: {
     nixos =
       {
         lib,
@@ -17,17 +17,17 @@
         };
         users.users.root.hashedPassword = host.hashedPasswordRoot;
         i18n = {
-          defaultLocale = "en_US.UTF-8";
+          defaultLocale = host.langLocale;
           extraLocaleSettings = {
-            LC_ADDRESS = "en_US.UTF-8";
-            LC_IDENTIFICATION = "en_US.UTF-8";
-            LC_MEASUREMENT = "en_US.UTF-8";
-            LC_MONETARY = "en_US.UTF-8";
-            LC_NAME = "en_US.UTF-8";
-            LC_NUMERIC = "en_US.UTF-8";
-            LC_PAPER = "en_US.UTF-8";
-            LC_TELEPHONE = "en_US.UTF-8";
-            LC_TIME = "en_US.UTF-8";
+            LC_ADDRESS = host.langLocale;
+            LC_IDENTIFICATION = host.langLocale;
+            LC_MEASUREMENT = host.langLocale;
+            LC_MONETARY = host.langLocale;
+            LC_NAME = host.langLocale;
+            LC_NUMERIC = host.langLocale;
+            LC_PAPER = host.langLocale;
+            LC_TELEPHONE = host.langLocale;
+            LC_TIME = host.langLocale;
           };
         };
         networking = {
@@ -73,18 +73,20 @@
           enableAllHardware = true;
         };
         programs.nh = {
+          enable = true;
+          flake = host.flakePath;
+          clean = {
             enable = true;
-            flake = host.flakePath;
-            clean = {
-              enable = true;
-              dates = "Mon *-*-* 09:00:00";
-              extraArgs = "--keep 3 --keep-since 5d";
-            };
+            dates = "Mon *-*-* 09:00:00";
+            extraArgs = "--keep 3 --keep-since 5d";
           };
+        };
         programs.vim.enable = true;
         environment = {
           sessionVariables = {
-            LANG = "en_US.UTF-8";
+            LANG = host.langLocale;
+            EDITOR = lib.mkDefault "vim";
+            VISUAL = lib.mkDefault "vim";
             FLAKE_PATH = host.flakePath;
           };
           systemPackages = with pkgs; [
