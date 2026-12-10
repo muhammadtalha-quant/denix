@@ -1,6 +1,6 @@
 {
-  desktop.services = { host, user }: {
-    nixos = { lib, ... }: {
+  desktop.services = { host }: {
+    nixos = { config, lib, ... }: {
       services = {
         power-profiles-daemon.enable = true;
         upower.enable = true;
@@ -17,12 +17,12 @@
         displayManager.noctalia-greeter = {
           enable = true;
           cursorTheme = {
-            inherit (user.cursor) name;
-            inherit (user.cursor) package;
+            inherit (config.stylix.cursor) name;
+            inherit (config.stylix.cursor) package;
           };
           settings = {
             cursor = {
-              inherit (user.cursor) size;
+              inherit (config.stylix.cursor) size;
             };
             keyboard.layout = lib.toLower (builtins.substring 3 2 host.langLocale);
           };
