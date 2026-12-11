@@ -35,6 +35,7 @@ order = [ "default" ]
     capsule_border_width = 2.0
     capsule_fill = "on_primary"
     capsule_foreground = "on_surface"
+    capsule_group = []
     capsule_opacity = 1.0
     capsule_padding = 9.0
     capsule_radius = 0.0
@@ -44,7 +45,17 @@ order = [ "default" ]
     concave_edge_corners = false
     contact_shadow = false
     enabled = true
-    end = [ "privacy", "power_profile", "caffeine", "network", "bluetooth", "volume", "brightness", "battery" ]
+    end = [
+        "privacy",
+        "screen_time",
+        "power_profile",
+        "caffeine",
+        "network",
+        "bluetooth",
+        "volume",
+        "brightness",
+        "battery"
+    ]
     font_family = "JetBrainsMono NFM"
     font_scale = 1.0
     font_weight = 700
@@ -67,7 +78,7 @@ order = [ "default" ]
     show_on_workspace_switch = true
     show_tooltip = true
     smart_auto_hide = false
-    start = [ "workspaces", "weather", "group:g1" ]
+    start = [ "workspaces", "weather", "audio_visualizer" ]
     thickness = 40
     widget_spacing = 7
 
@@ -76,20 +87,6 @@ order = [ "default" ]
 
             [bar.default.dead_zone.actions]
             right = "none"
-
-        [[bar.default.capsule_group]]
-        accordion = false
-        accordion_direction = "end"
-        border = "primary"
-        border_width = 2.0
-        enabled = true
-        fill = "on_primary"
-        foreground = "on_surface"
-        id = "g1"
-        members = [ "media", "audio_visualizer" ]
-        opacity = 0.84999996423721313
-        padding = 9.0
-        radius = 0.0
 
 [battery]
 warning_threshold = 20
@@ -687,7 +684,7 @@ readline_shortcuts = false
 screen_time_colorize_icons = false
 screen_time_enabled = true
 settings_expand_all_groups = false
-settings_show_advanced = true
+settings_show_advanced = false
 settings_window_translucent = false
 setup_wizard_enabled = true
 shared_gl_context = true
@@ -991,7 +988,7 @@ type = "active_window"
 [widget.audio_visualizer]
 bands = 10
 capsule = true
-capsule_padding = 0
+capsule_padding = 10
 centered = false
 color_1 = "secondary"
 color_2 = "tertiary"
@@ -1003,7 +1000,7 @@ type = "audio_visualizer"
 width = 120
 
     [widget.audio_visualizer.actions]
-    left = "exec noctalia msg panel-toggle control-center media"
+    left = "panel-toggle control-center media"
     middle = "none"
 
 [widget.brightness]
@@ -1120,6 +1117,13 @@ type = "noctalia/screen_recorder:recorder"
 
 [widget.recorder_2]
 type = "noctalia/screen_recorder:recorder"
+
+[widget.screen_time]
+glyph = "hourglass"
+type = "custom_button"
+
+    [widget.screen_time.actions]
+    left = "panel-toggle control-center screen-time"
 
 [widget.screenshot]
 type = "screenshot"
