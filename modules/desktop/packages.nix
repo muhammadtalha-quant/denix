@@ -9,6 +9,8 @@
         yq-go
         wev
         ddcutil
+        age
+        sops
         wl-clipboard
         nwg-displays
       ];
