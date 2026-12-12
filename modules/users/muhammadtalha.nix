@@ -7,6 +7,10 @@
     ];
     user.hashedPassword = user.hashedPassword;
     provides.to-hosts.homeManager = {
+      sessionVariables = {
+        EDITOR = "nvim";
+        VISUAL = "nvim";
+      };
       services.syncthing = {
         enable = true;
         overrideFolders = false;
