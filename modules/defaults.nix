@@ -15,12 +15,16 @@
       nixos = { host, ... }: {
         imports = [
           inputs.home-manager.nixosModules.home-manager
+          inputs.sops-nix.nixosModules.sops
         ];
         nixpkgs.config.allowUnfree = true;
         home-manager = {
           useGlobalPkgs = true;
           useUserPackages = true;
           backupFileExtension = "backup";
+          sharedModules = [
+            inputs.sops-nix.homeManagerModules.sops
+          ];
         };
         system.stateVersion = host.stateVersion;
       };
