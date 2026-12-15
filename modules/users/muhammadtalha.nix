@@ -7,7 +7,7 @@
     ];
     user.hashedPassword = user.hashedPassword;
     provides.to-hosts.homeManager = {
-      sessionVariables = {
+      home.sessionVariables = {
         EDITOR = "nvim";
         SOPS_AGE_KEY_FILE = "/var/lib/sops-nix/age/by-user/muhammadtalha.age";
         VISUAL = "nvim";
