@@ -91,6 +91,8 @@
           };
           systemPackages = with pkgs; [
             nix-output-monitor
+            sops
+            age
             zip
             unzip
             git
