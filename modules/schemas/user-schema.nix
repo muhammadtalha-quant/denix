@@ -18,7 +18,7 @@
         type = lib.types.str;
         default = user.userName;
       };
-      publicGPGKey = lib.mkOption {
+      publicSSHKey = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = null;
       };

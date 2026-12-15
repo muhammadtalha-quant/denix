@@ -18,6 +18,7 @@
         libinput.enable = true;
         pcscd.enable = true;
       };
+      programs.seahorse.enable = true;
       security = {
         rtkit.enable = true;
         pam.services.ly = {

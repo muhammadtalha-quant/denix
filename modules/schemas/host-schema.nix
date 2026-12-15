@@ -37,6 +37,14 @@
         type = lib.types.listOf lib.types.port;
         default = [ ];
       };
+      langLocale = lib.mkOption {
+        type = lib.types.str;
+        default = "en_US.UTF-8";
+      };
+      publicSSHKey = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+      };
       disko = lib.mkOption {
         type = lib.types.submodule {
           options = {

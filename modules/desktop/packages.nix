@@ -10,7 +10,7 @@
         wev
         ddcutil
         wl-clipboard
-        kanshi
+        nwg-displays
       ];
     };
     homeManager = { pkgs, ... }: {

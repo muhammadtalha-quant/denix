@@ -1,7 +1,5 @@
 { inputs, ... }:
 {
-  # A namespaced paramterized aspect that takes two parameters, i-e wallpaper to build drv and polarity
-  # and then use both to generate a base16 palette to theme everything in the whole system.
   extras.theme = theme: {
     nixos =
       {
@@ -106,6 +104,7 @@
       };
     homeManager.stylix.targets = {
       sway.useWallpaper = false;
+      gtk.extraCss = "* { border-radius: 0; }";
     };
   };
 }

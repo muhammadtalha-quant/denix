@@ -31,7 +31,7 @@
           window = {
             titlebar = false;
             border = 2;
-		hideEdgeBorders = "smart";
+            hideEdgeBorders = "smart";
             commands = [
               {
                 criteria = {
@@ -137,7 +137,6 @@
             "Mod4+e" = "exec nautilus";
             "Mod4+c" = "exec code";
             "Mod4+semicolon" = "exec localsend_app";
-            "Mod4+n" = "exec obsidian";
 
             # ── Window Management ──
             "Mod4+q" = "kill";
@@ -150,6 +149,12 @@
             "Mod4+Right" = "focus right";
             "Mod4+Up" = "focus up";
             "Mod4+Down" = "focus down";
+
+            # ── Move (Arrow Keys) ──
+            "Mod4+Shift+Left" = "move left";
+            "Mod4+Shift+Right" = "move right";
+            "Mod4+Shift+Up" = "move up";
+            "Mod4+Shift+Down" = "move down";
 
             # ── Manual Tiling ──
             "Mod4+backslash" = "splith";
