@@ -1,11 +1,14 @@
 { disko, ... }: {
-  den.aspects.hp-probook-430g2 = {
+  den.aspects.hp-probook-430g2 = { host }: {
     includes = [
       disko.ext4-simple
     ];
     nixos =
       { pkgs, ... }:
       {
+        environment.sessionVariables = {
+          SOPS_AGE_KEY_FILE = host.sopsAgeKeyFile;
+        };
         hardware = {
           graphics = {
             enable = true;
