@@ -26,6 +26,12 @@
             inputs.sops-nix.homeManagerModules.sops
           ];
         };
+        sops = {
+          defaultSopsFile = ./secrets/hosts/${host.hostName};
+          defaultSopsFormat = "yaml";
+          age.keyFile = host.sopsAgeKeyFile;
+          secrets.root_hashed_password = { };
+        };
         system.stateVersion = host.stateVersion;
       };
       homeManager = { host, ... }: {
