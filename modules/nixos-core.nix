@@ -91,6 +91,8 @@
           };
           systemPackages = with pkgs; [
             nix-output-monitor
+            nixd
+            nixfmt
             sops
             age
             zip
