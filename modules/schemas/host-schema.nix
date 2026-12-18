@@ -1,7 +1,6 @@
 {
   den.schema.host =
     {
-      config,
       lib,
       host,
       ...
@@ -11,11 +10,6 @@
         stateVersion = lib.mkOption {
           type = lib.types.str;
           default = "";
-        };
-        hashedPasswordFileRoot = lib.mkOption {
-          type = lib.types.path;
-          default = config.sops.secrets.root_hashed_password.path;
-          readOnly = true;
         };
         sopsAgeKeyFile = lib.mkOption {
           type = lib.types.str;

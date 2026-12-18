@@ -15,7 +15,7 @@
           kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
           tmp.cleanOnBoot = lib.mkDefault true;
         };
-        users.users.root.hashedPasswordFile = host.hashedPasswordFileRoot;
+
         i18n = {
           defaultLocale = host.langLocale;
           extraLocaleSettings = {

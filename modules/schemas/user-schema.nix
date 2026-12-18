@@ -1,18 +1,12 @@
 {
   den.schema.user =
     {
-      config,
       lib,
       user,
       ...
     }:
     {
       options = {
-        hashedPasswordFile = lib.mkOption {
-          type = lib.types.path;
-          default = config.sops.secrets.user_hashed_password.path;
-          readOnly = true;
-        };
         emailAddress = lib.mkOption {
           type = lib.types.nullOr lib.types.str;
           default = null;
