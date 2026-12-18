@@ -50,6 +50,12 @@
           envinit = "devenv init --include-envrc";
           cat = "bat";
           repl = "nix repl --expr 'let pkgs = import <nixpkgs> {}; in { inherit pkgs; inherit (pkgs) lib; }'";
+	  zls = "zellij ls";
+	  za  = "zellij a";
+	  zk  = "zellij k";
+	  zd  = "zellij d";
+	  zda = "zellij da";
+	  zka = "zellij ka";
           nixos-switch = "nh os switch";
           nixos-boot = "nh os boot";
           nixos-purge = "nh clean all --optimise; sudo rm -frv /nix/var/nix/profiles/{system-*,per-user/*}; sudo mkdir -p /nix/var/nix/profiles/per-user/{root/channels,${user.userName}}";

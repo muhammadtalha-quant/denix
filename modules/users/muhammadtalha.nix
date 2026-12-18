@@ -5,12 +5,37 @@
       (den.batteries.user-shell "fish")
       den.aspects.swaywm-desktop
     ];
-    user.hashedPassword = user.hashedPassword;
-    provides.to-hosts.homeManager = {
-      sessionVariables = {
+    user = { config, ... }: {
+      hashedPasswordFile = config.sops.secrets.muhammadtalha_hashed_password.path;
+    };
+
+    provides.to-hosts.nixos = {
+      sops.secrets.muhammadtalha_hashed_password = {
+        neededForUsers = true;
+      };
+    };
+    provides.to-hosts.homeManager = { config, ... }: {
+      home.sessionVariables = {
         EDITOR = "nvim";
+        SOPS_AGE_KEY_FILE = user.sopsAgeKeyFile;
         VISUAL = "nvim";
       };
+      sops = {
+        defaultSopsFile = ./../secrets/users/${user.userName}.yaml;
+        defaultSopsFormat = "yaml";
+        age.keyFile = user.sopsAgeKeyFile;
+        secrets = {
+          github_token = { };
+        };
+        templates = {
+          "nixConfGhAuth".content = ''
+            access-tokens = github.com=${config.sops.placeholder.github_token}
+          '';
+        };
+      };
+      nix.extraOptions = ''
+        !include ${config.sops.templates."nixConfGhAuth".path}
+      '';
       services.syncthing = {
         enable = true;
         overrideFolders = false;

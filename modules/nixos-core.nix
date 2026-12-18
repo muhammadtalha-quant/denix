@@ -15,7 +15,7 @@
           kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
           tmp.cleanOnBoot = lib.mkDefault true;
         };
-        users.users.root.hashedPassword = host.hashedPasswordRoot;
+
         i18n = {
           defaultLocale = host.langLocale;
           extraLocaleSettings = {
@@ -91,6 +91,10 @@
           };
           systemPackages = with pkgs; [
             nix-output-monitor
+            nixd
+            nixfmt
+            sops
+            age
             zip
             unzip
             git
