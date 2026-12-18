@@ -45,17 +45,7 @@ order = [ "default" ]
     concave_edge_corners = false
     contact_shadow = false
     enabled = true
-    end = [
-        "privacy",
-        "screen_time",
-        "power_profile",
-        "caffeine",
-        "network",
-        "bluetooth",
-        "volume",
-        "brightness",
-        "battery"
-    ]
+    end = [ "privacy", "power_profile", "caffeine", "network", "bluetooth", "volume", "brightness", "battery" ]
     font_family = "JetBrainsMono NFM"
     font_scale = 1.0
     font_weight = 700
@@ -682,7 +672,7 @@ popup_borders = true
 popup_shadows = true
 readline_shortcuts = false
 screen_time_colorize_icons = false
-screen_time_enabled = true
+screen_time_enabled = false
 settings_expand_all_groups = false
 settings_show_advanced = false
 settings_window_translucent = false
