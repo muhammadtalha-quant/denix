@@ -78,7 +78,7 @@
           clean = {
             enable = true;
             dates = "Mon *-*-* 09:00:00";
-            extraArgs = "--keep 3 --keep-since 5d";
+            extraArgs = "--keep 3 --keep-since 7d";
           };
         };
         programs.vim.enable = true;
