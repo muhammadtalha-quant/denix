@@ -7,6 +7,8 @@
       environment.systemPackages = with pkgs; [
         wl-mirror
         yq-go
+        ripgrep
+        libnotify
         wev
         ddcutil
         wl-clipboard
@@ -18,13 +20,9 @@
         google-chrome
         nautilus
         papers
-        showtime
-        amberol
-        file-roller
+        peazip
         loupe
         harlequin
-        eza
-        bat
         video-downloader
         ghgrab
       ];
