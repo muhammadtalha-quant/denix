@@ -44,8 +44,8 @@
             mv = "mv -v";
             rm = "rm -frv";
             less = "less -R";
-            sucp = "sudo cp -Lrv";
-            sumv = "sudo mv -v";
+            sucp = "sudo cp -Lirv";
+            sumv = "sudo mv -iv";
             surm = "sudo rm -irv";
             cls = "clear";
           };
