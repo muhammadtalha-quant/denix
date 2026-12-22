@@ -10,6 +10,7 @@
     };
 
     provides.to-hosts.nixos = {
+      programs.vim.enable = false;
       sops.secrets.muhammadtalha_hashed_password = {
         neededForUsers = true;
       };
