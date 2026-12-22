@@ -7,6 +7,9 @@
     ];
     user = { config, ... }: {
       hashedPasswordFile = config.sops.secrets.muhammadtalha_hashed_password.path;
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ9gUkrQqOam+ivVFsmtQliJB3hnFknJ6NWejupupd/k"
+      ];
     };
 
     provides.to-hosts.nixos = {
