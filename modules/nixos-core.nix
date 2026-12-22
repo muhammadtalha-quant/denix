@@ -81,7 +81,7 @@
             extraArgs = "--keep 3 --keep-since 7d";
           };
         };
-        programs.vim.enable = true;
+        programs.vim.enable = lib.mkDefault true;
         environment = {
           sessionVariables = {
             LANG = host.langLocale;
