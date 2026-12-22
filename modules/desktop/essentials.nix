@@ -2,7 +2,10 @@
   desktop.essentials = {
     nixos = {
       programs = {
-        localsend.enable = true;
+        localsend = {
+          enable = true;
+          openFirewall = true;
+        };
         gpu-screen-recorder.enable = true;
       };
     };
