@@ -6,6 +6,18 @@
     nixos =
       { pkgs, ... }:
       {
+        networking.firewall = {
+          allowedTCPPorts = [
+            53317
+            22000
+            22
+          ];
+          allowedUDPPorts = [
+            53317
+            22000
+            21027
+          ];
+        };
         environment.sessionVariables = {
           SOPS_AGE_KEY_FILE = host.sopsAgeKeyFile;
         };
