@@ -60,6 +60,7 @@
             "...." = "cd ../../..";
             ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
             envinit = "devenv init";
+            redev = "devenv shell";
             cat = "bat";
             repl = "nix repl --expr 'let pkgs = import <nixpkgs> {}; in { inherit pkgs; inherit (pkgs) lib; }'";
             zls = "zellij ls";
