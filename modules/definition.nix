@@ -4,18 +4,7 @@
       stateVersion = "26.05";
       timeZone = "Asia/Karachi";
       flakePath = "/home/muhammadtalha/denix";
-      hashedPasswordRoot = "$y$j9T$xdVjDtNvbPif5wMUzEvsj1$CK0ZZBEZPzJzKikSVwXi6dzzX.N39WG67nO7gOJoQE1";
-      withLocalSSH = true;
-      allowedTCPPorts = [
-        53317
-        22000
-        22
-      ];
-      allowedUDPPorts = [
-        53317
-        22000
-        21027
-      ];
+      enableOpenSSH = true;
       disko = {
         device = "/dev/sda";
         swapSize = "4G";
@@ -23,9 +12,8 @@
       users = {
         muhammadtalha = {
           realName = "Muhammad Talha";
-          hashedPassword = "$y$j9T$T/fyOwJSnwDN5vhbYvxOU0$xWmn12BoAIyDVChelEt7LyhGHQTMlJjd/5OEuy6Ud65";
           emailAddress = "muhammadtalha.quant@gmail.com";
-          publicGPGKey = "210F911F5151971D";
+          publicSSHKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG78KhMD4iwhUM2wROG+YAg1f8N6ydfVkN8oNPonh8jm muhammadtalha@hp-probook-430g2";
         };
       };
     };

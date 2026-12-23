@@ -15,7 +15,7 @@
           kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
           tmp.cleanOnBoot = lib.mkDefault true;
         };
-        users.users.root.hashedPassword = host.hashedPasswordRoot;
+
         i18n = {
           defaultLocale = host.langLocale;
           extraLocaleSettings = {
@@ -31,11 +31,7 @@
           };
         };
         networking = {
-          firewall = {
-            enable = true;
-            allowedTCPPorts = host.allowedTCPPorts;
-            allowedUDPPorts = host.allowedUDPPorts;
-          };
+          firewall.enable = true;
           networkmanager.enable = true;
         };
         nix = {
@@ -58,16 +54,37 @@
             dates = [ "09:00:00" ];
           };
         };
-        services.dbus.enable = true;
         services = {
-          openssh.enable = lib.mkIf (host.withTailscaleSSH || host.withLocalSSH) true;
-          tailscale = lib.mkIf host.withTailscaleSSH {
-            enable = true;
-            openFirewall = true;
+          dbus.enable = true;
+          fail2ban = {
+            enable = host.enableOpenSSH;
+            maxretry = 3;
+            bantime = "4h";
           };
-          envfs.enable = lib.mkIf host.withFHSCompat true;
+          openssh = {
+            enable = host.enableOpenSSH;
+            generateHostKeys = true;
+            hostKeys = [
+              {
+                type = "ed25519";
+                path = "/etc/ssh/${host.hostName}_ed25519";
+              }
+              {
+                type = "mldsa44-ed25519";
+                path = "/etc/ssh/${host.hostName}_mldsa44_ed25519";
+              }
+            ];
+            settings = {
+              PasswordAuthentication = false;
+              KbdInteractiveAuthentication = false;
+              PermitRootLogin = "no";
+            };
+          };
         };
-        programs.nix-ld.enable = lib.mkIf host.withFHSCompat true;
+
+        programs.nix-ld.enable = host.withFHSCompat;
+        services.envfs.enable = host.withFHSCompat;
+
         hardware = {
           enableAllFirmware = true;
           enableAllHardware = true;
@@ -78,10 +95,10 @@
           clean = {
             enable = true;
             dates = "Mon *-*-* 09:00:00";
-            extraArgs = "--keep 3 --keep-since 5d";
+            extraArgs = "--keep 3 --keep-since 7d";
           };
         };
-        programs.vim.enable = true;
+        programs.vim.enable = lib.mkDefault true;
         environment = {
           sessionVariables = {
             LANG = host.langLocale;
@@ -91,6 +108,8 @@
           };
           systemPackages = with pkgs; [
             nix-output-monitor
+            sops
+            age
             zip
             unzip
             git

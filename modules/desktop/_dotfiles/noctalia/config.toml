@@ -4,6 +4,7 @@ high_contrast = false
 ui_scale = 1.0
 
 [audio]
+application_volume_sinks = []
 colorize_icons = false
 enable_notification_sounds = true
 enable_overdrive = false
@@ -12,7 +13,7 @@ enable_screenshot_sounds = true
 enable_sounds = true
 enable_volume_sounds = true
 sound_theme = "freedesktop"
-sound_volume = 0.59999996423721313
+sound_volume = 0.5999999642372131
 spectrum_frame_rate = 60
 
 [backdrop]
@@ -45,17 +46,7 @@ order = [ "default" ]
     concave_edge_corners = false
     contact_shadow = false
     enabled = true
-    end = [
-        "privacy",
-        "screen_time",
-        "power_profile",
-        "caffeine",
-        "network",
-        "bluetooth",
-        "volume",
-        "brightness",
-        "battery"
-    ]
+    end = [ "privacy", "power_profile", "caffeine", "network", "bluetooth", "volume", "brightness", "battery" ]
     font_family = "JetBrainsMono NFM"
     font_scale = 1.0
     font_weight = 700
@@ -78,7 +69,7 @@ order = [ "default" ]
     show_on_workspace_switch = true
     show_tooltip = true
     smart_auto_hide = false
-    start = [ "workspaces", "weather", "audio_visualizer" ]
+    start = [ "workspaces", "weather", "audio_visualizer", "sway-mode" ]
     thickness = 40
     widget_spacing = 7
 
@@ -175,8 +166,8 @@ enabled = false
 icon_saturation = 1.0
 icon_shadow = false
 icon_size = 48
-inactive_opacity = 0.85000002384185791
-inactive_scale = 0.85000002384185791
+inactive_opacity = 0.8500000238418579
+inactive_scale = 0.8500000238418579
 item_spacing = 6
 launcher_custom_image = ""
 launcher_custom_image_colorize = false
@@ -296,7 +287,7 @@ sunset = ""
 
 [lockscreen]
 allow_empty_password = true
-blur_intensity = 0.34999999403953552
+blur_intensity = 0.3499999940395355
 blurred_desktop = true
 dnd = false
 edge_smoothness = 0.30000001192092896
@@ -306,7 +297,7 @@ grace_period_seconds = 0
 lock_before_suspend = true
 monitors = []
 tint_color = "surface"
-tint_intensity = 0.64999997615814209
+tint_intensity = 0.6499999761581421
 transition = [ "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
 transition_duration = 1500.0
 wallpaper = ""
@@ -484,7 +475,7 @@ widget_order = [
     box_height = 196.0
     box_width = 720.0
     cx = 342.5
-    cy = 536.92376708984375
+    cy = 536.9237670898438
     enabled = true
     output = "winit"
     placement_height = 722.0
@@ -530,7 +521,7 @@ widget_order = [
         timezone = "Asia/Karachi"
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
-    box_height = 41.839931488037109
+    box_height = 41.83993148803711
     box_width = 1019.5625
     cx = 683.0
     cy = 550.416015625
@@ -636,8 +627,8 @@ scale = 1.2000000476837158
 color_range = "full"
 
 [plugins]
-auto_update = "official"
-enabled = [ "noctalia/screen_recorder" ]
+auto_update = "all"
+enabled = [ "noctalia/screen_recorder", "ismay/sway-mode" ]
 
     [[plugins.source]]
     enabled = true
@@ -646,13 +637,14 @@ enabled = [ "noctalia/screen_recorder" ]
     name = "official"
 
     [[plugins.source]]
-    enabled = false
+    enabled = true
     kind = "git"
     location = "https://github.com/noctalia-dev/community-plugins"
     name = "community"
 
 [shell]
 app_icon_color = "secondary"
+app_icon_source = "desktop"
 avatar_path = ""
 button_borders = true
 card_borders = true
@@ -682,7 +674,7 @@ popup_borders = true
 popup_shadows = true
 readline_shortcuts = false
 screen_time_colorize_icons = false
-screen_time_enabled = true
+screen_time_enabled = false
 settings_expand_all_groups = false
 settings_show_advanced = false
 settings_window_translucent = false
@@ -792,11 +784,9 @@ umbriel_overview_type_to_launch_enabled = false
     [shell.screenshot]
     annotate = true
     append_mode_suffix = true
-    close_on_copy = true
-    close_on_save = true
-    confirm_region = true
-    copy_on_close = false
+    confirm_region = false
     copy_to_clipboard = true
+    delete_clears_clipboard = true
     directory = "~/Pictures/Screenshots"
     filename_pattern = ""
     format = "png"
@@ -805,7 +795,7 @@ umbriel_overview_type_to_launch_enabled = false
     pipe_to_command = false
     quality = 90
     region_border_width = 2.0
-    region_dim_opacity = 0.39999997615814209
+    region_dim_opacity = 0.3999999761581421
     region_modifier = "none"
     remember_last_region = false
     save_to_file = true
@@ -877,7 +867,7 @@ umbriel_overview_type_to_launch_enabled = false
         variant = "destructive"
 
     [shell.shadow]
-    alpha = 0.55000001192092896
+    alpha = 0.550000011920929
     direction = "down"
 
     [shell.window_switcher]
@@ -944,7 +934,7 @@ terminal_colors = "palette"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = []
+    builtin_ids = [ "luciole" ]
     community_ids = []
     enable_builtin_templates = true
     enable_community_templates = false
@@ -1151,6 +1141,9 @@ type = "spacer"
 length = 15
 type = "spacer"
 
+[widget.sway-mode]
+type = "ismay/sway-mode:sway-mode"
+
 [widget.sysmon]
 stat = "ram_used"
 type = "sysmon"
@@ -1179,7 +1172,7 @@ show_condition = false
 type = "weather"
 
 [widget.workspaces]
-active_pill_size = 1.8500000000000001
+active_pill_size = 1.85
 capsule_padding = 9
 colorize_icons = false
 empty_color = "tertiary"

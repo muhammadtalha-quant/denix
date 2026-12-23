@@ -14,6 +14,7 @@
         portal = {
           enable = true;
           extraPortals = [
+            pkgs.luciole
             pkgs.xdg-desktop-portal-gtk
             pkgs.xdg-desktop-portal-wlr
           ];
@@ -23,10 +24,11 @@
                 "wlr"
                 "gtk"
               ];
-              "org.freedesktop.impl.portal.ScreenCast" = "wlr";
-              "org.freedesktop.impl.portal.Screenshot" = "wlr";
-              "org.freedesktop.impl.portal.Inhibit" = "none";
-              "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+              "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+              "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+              "org.freedesktop.impl.portal.Inhibit" = [ "none" ];
+              "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+              "org.freedesktop.impl.portal.FileChooser" = [ "luciole" ];
             };
           };
         };
