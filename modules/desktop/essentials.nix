@@ -69,10 +69,6 @@
             update_ms = 100;
           };
         };
-        television = {
-          enable = true;
-          enableFishIntegration = true;
-        };
         nix-search-tv = {
           enable = true;
           settings = {
@@ -83,7 +79,6 @@
               "nixos"
             ];
           };
-          enableTelevisionIntegration = true;
         };
       };
     };

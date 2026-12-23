@@ -58,7 +58,7 @@
             ".." = "cd ..";
             "..." = "cd ../..";
             "...." = "cd ../../..";
-            ns = "tv nix-search-tv";
+            ns = "nix-search-tv print | fzf --preview 'nix-search-tv preview {}' --scheme history";
             envinit = "devenv init";
             cat = "bat";
             repl = "nix repl --expr 'let pkgs = import <nixpkgs> {}; in { inherit pkgs; inherit (pkgs) lib; }'";

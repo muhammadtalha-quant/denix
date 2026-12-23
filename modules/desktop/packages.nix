@@ -18,7 +18,7 @@
     homeManager = { pkgs, ... }: {
       home.packages = with pkgs; [
         google-chrome
-        nautilus
+        luciole
         papers
         peazip
         loupe
