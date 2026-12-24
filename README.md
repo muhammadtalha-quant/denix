@@ -5,9 +5,10 @@ A multi-host and mult-user NixOS only configuration based on [den](https://den.d
 ## Configuration
 
 - Host: `hp-probook-430g2`
-- Desktop: [SwayWM](https://swaywm.org)  and [Noctalia](https://noctalia.dev)
-- Theming: [Stylix](https://nix-community.github.io/stylix)
+- Desktop: [Sway WM](https://swaywm.org)  and [Noctalia Shell](https://noctalia.dev)
+- Theming: [Stylix Framework](https://nix-community.github.io/stylix)
 - Storage: [Disko](https://github.com/nix-community/disko)
+- Secrets: [SOPS](https://getsops.io/) and [age](https://github.com/filosottile/age) wired together by [sops-nix](https://github.com/Mic92/sops-nix).
 
 Configurations are organized as reusable aspects and namespaces  under `modules/`.
 
@@ -15,6 +16,9 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 
 ```text
 .
+├── devenv.lock
+├── devenv.nix
+├── devenv.yaml
 ├── flake.lock
 ├── flake.nix
 ├── LICENSE
@@ -23,6 +27,8 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 │   ├── definition.nix
 │   ├── desktop
 │   │   ├── _dotfiles
+│   │   │   ├── fastfetch
+│   │   │   │   └── config.jsonc
 │   │   │   └── noctalia
 │   │   │       └── config.toml
 │   │   ├── environment.nix
@@ -38,7 +44,6 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 │   │   ├── vscode.nix
 │   │   └── xdg.nix
 │   ├── desktop.nix
-│   ├── devshell.nix
 │   ├── disko
 │   │   └── ext4-simple.nix
 │   ├── entry.nix
@@ -50,27 +55,35 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 │   │   └── hp-probook-430g2.nix
 │   ├── namespaces.nix
 │   ├── nixos-core.nix
+│   ├── packages.nix
 │   ├── schemas
 │   │   ├── host-schema.nix
 │   │   └── user-schema.nix
+│   ├── secrets
+│   │   ├── hosts
+│   │   │   └── hp-probook-430g2.yaml
+│   │   └── users
+│   │       └── muhammadtalha.yaml
 │   └── users
 │       └── muhammadtalha.nix
 └── README.md
+
 ```
 
-## Commands
+## Some Commands
 
-Check the flake:
+Check the flake for errors with:
 
 ```bash
 nix flake check
 ```
 
-To update flake inputs, edit `modules/entry.nix` and regenerate `flake.nix`:
+To add flake inputs, edit and add inputs in `modules/entry.nix` and then regenerate `flake.nix` with:
 
 ```bash
 nix run .#write-flake
 ```
+
 
 ## License
 
