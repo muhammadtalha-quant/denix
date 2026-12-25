@@ -52,6 +52,9 @@
           preferAbbrs = true;
           shellAliases = {
             home = "cd ~";
+            l = "";
+            la = "";
+            ls = "";
             ff = "fastfetch";
             gg = "ghgrab";
             dbui = "harlequin";
