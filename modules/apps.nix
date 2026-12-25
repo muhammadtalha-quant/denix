@@ -14,6 +14,9 @@
       {
         type = "app";
         program = "${generator}/bin/copy-noctalia-nix";
+        meta = {
+          description = "Copy Noctalia Config Found in Repository as Nix";
+        };
       };
   };
 }
