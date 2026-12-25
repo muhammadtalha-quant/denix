@@ -1,5 +1,5 @@
 {
-  desktop.fish = { user }: {
+  desktop.fish = {
     homeManager = { pkgs, ... }: {
       programs = {
         zoxide = {
@@ -52,9 +52,6 @@
           preferAbbrs = true;
           shellAliases = {
             home = "cd ~";
-            l = "";
-            la = "";
-            ls = "";
             ff = "fastfetch";
             gg = "ghgrab";
             dbui = "harlequin";
@@ -75,13 +72,17 @@
             zka = "zellij ka";
             nixos-switch = "nh os switch";
             nixos-boot = "nh os boot";
-            nixos-purge = "nh clean all --keep 2 --keep-since 3d --optimise; sudo rm -frv /nix/var/nix/profiles/{system-*,per-user/*}; sudo mkdir -p /nix/var/nix/profiles/per-user/{root/channels,${user.userName}}";
+            nixos-cleanup = "nh clean all --optimise";
             nixos-test = "nh os test";
             nixos-info = "nh os info";
             nixos-update = "nix flake update --flake $FLAKE_PATH";
           };
           shellInit = ''
             set -U fish_greeting
+            functions -e l
+            functions -e ls
+            functions -e la
+            functions -e ll
           '';
           plugins = with pkgs.fishPlugins; [
             {
