@@ -23,6 +23,7 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 ├── flake.nix
 ├── LICENSE
 ├── modules
+│   ├── apps.nix
 │   ├── defaults.nix
 │   ├── definition.nix
 │   ├── desktop
@@ -55,7 +56,6 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 │   │   └── hp-probook-430g2.nix
 │   ├── namespaces.nix
 │   ├── nixos-core.nix
-│   ├── packages.nix
 │   ├── schemas
 │   │   ├── host-schema.nix
 │   │   └── user-schema.nix
