@@ -47,7 +47,6 @@
           userSettings = {
             "breadcrumbs.enabled" = false;
             "chat.disableAIFeatures" = true;
-            "direnv.restart.automatic" = true;
             "editor.bracketPairColorization.independentColorPoolPerBracketType" = true;
             "editor.detectIndentation" = false;
             "editor.formatOnSave" = true;
@@ -59,9 +58,6 @@
             "editor.tabSize" = 4;
             "editor.wordWrap" = "on";
             "explorer.confirmDragAndDrop" = false;
-            "extensions.experimental.affinity" = {
-              "vscodevim.vim" = 1;
-            };
             "files.autoSave" = "onFocusChange";
             "git.autoStash" = true;
             "git.autofetch" = true;
@@ -82,11 +78,11 @@
             "editor.scrollbar.horizontal" = "hidden";
             "editor.scrollbar.vertical" = "hidden";
             "terminal.integrated.hideOnStartup" = "always";
-            "workbench.editor.restoreEditors" = false;
+            "workbench.editor.restoreEditors" = true;
             "terminal.integrated.copyOnSelection" = true;
             "terminal.integrated.cursorBlinking" = true;
             "editor.fontLigatures" = true;
-            "workbench.editor.restoreViewState" = false;
+            "workbench.editor.restoreViewState" = true;
             "zenMode.restore" = false;
             "editor.copyWithSyntaxHighlighting" = false;
             "editor.guides.highlightActiveIndentation" = false;
@@ -106,23 +102,8 @@
             "window.customTitleBarVisibility" = "never";
             "editor.stickyScroll.enabled" = false;
             "git.openRepositoryInParentFolders" = "always";
-            "vim.hlsearch" = true;
-            "vim.smartRelativeLine" = true;
-            "vim.useSystemClipboard" = true;
-            "vim.handleKeys" = {
-              "<C-b>" = false;
-              "<C-o>" = false;
-              "<C-n>" = false;
-              "<C-j>" = false;
-              "<C-k>" = false;
-              "<C-d>" = true;
-              "<C-s>" = false;
-              "<C-z>" = false;
-            };
           };
           extensions = with pkgs.vscode-extensions; [
-            vscodevim.vim
-            mkhl.direnv
             jnoortheen.nix-ide
             pkief.material-icon-theme
             pkief.material-product-icons
