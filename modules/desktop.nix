@@ -5,7 +5,7 @@
       desktop.xdg
       desktop.foot
       desktop.obsidian
-      desktop.vscode
+      desktop.neovim
       desktop.noctalia
       desktop.environment
       desktop.essentials
