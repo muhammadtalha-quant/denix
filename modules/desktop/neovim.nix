@@ -1,0 +1,4 @@
+{ inputs, ... }: {
+  desktop.neovim = {
+  };
+}
