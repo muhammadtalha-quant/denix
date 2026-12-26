@@ -6,11 +6,10 @@
   ...
 }:
 
-
 {
-	stdenv = pkgs.stdenvNoCC;
-	packages = [
-		pkgs.nixfmt
-	];
-	languages.nix.enable = true;
+  stdenv = pkgs.stdenvNoCC;
+  packages = [
+    pkgs.nixfmt
+  ];
+  languages.nix.enable = true;
 }
