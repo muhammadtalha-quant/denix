@@ -57,6 +57,13 @@
                 };
                 command = "floating enable, resize set 1166 694";
               }
+              {
+                criteria = {
+                  title = "^Bitwarden$";
+                  app_id = "chrome-(.*)-Default";
+                };
+                command = "floating enable, resize set 453 634";
+              }
             ];
           };
 
@@ -144,6 +151,7 @@
             "Mod4+t" = "floating toggle, border pixel 2";
             "Mod4+Tab" = "focus mode_toggle";
             "Mod4+f" = "fullscreen toggle";
+            "Mod4+p" = "sticky toggle";
 
             # ── Focus (Arrow Keys) ──
             "Mod4+Left" = "focus left";
