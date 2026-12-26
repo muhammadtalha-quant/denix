@@ -6,7 +6,6 @@
       ];
       environment.systemPackages = with pkgs; [
         wl-mirror
-        yq-go
         ripgrep
         libnotify
         wev
