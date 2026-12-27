@@ -145,7 +145,7 @@
                 indent.enabled = true;
                 input.enabled = true;
                 git.enabled = true;
-                gh.enabled = true;
+                lazygit.enabled = true;
                 notifier = {
                   enabled = true;
                   timeout = 3000;
