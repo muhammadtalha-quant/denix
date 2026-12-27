@@ -243,6 +243,7 @@
               action = "function() Snacks.picker.grep_buffers() end";
               desc = "Grep Open Buffers";
               lua = true;
+              mode = "n";
             }
             {
               key = "<leader>sg";
@@ -370,7 +371,8 @@
             }
             {
               key = "gr";
-              action = "function() Snacks.picker.lsp_references() end nowait = true";
+              action = "function() Snacks.picker.lsp_references() end";
+              nowait = true;
               desc = "References";
               mode = "n";
               lua = true;
