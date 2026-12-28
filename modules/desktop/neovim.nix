@@ -369,7 +369,7 @@
                 action = "function() vim.cmd(\"wa\") end";
                 lua = true;
                 mode = "n";
-                desc = "Save changes in buffer";
+                desc = "Save changes in all buffer";
               }
               # snacks.picker ==> snacks global defaults
               {
