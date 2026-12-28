@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  extras.theme = theme: {
+  desktop.stylix = { user, ... }: {
     nixos =
       {
         pkgs,
@@ -24,6 +24,22 @@
             url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/gruvbox-dark.jpg";
             hash = "sha256-j3MVGGwI2yWMt5UtBT60UCP9BNrUjAYOfJH0NHkOMY8=";
           };
+          tokyo-night-dark = pkgs.fetchrul {
+            url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/tokyo-night-dark.jpg";
+            hash = "";
+          };
+          tokyo-night-light = pkgs.fetchrul {
+            url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/tokyo-night-light.jpg";
+            hash = "";
+          };
+          rose-pine-moon = pkgs.fetchrul {
+            url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/rose-pine-moon.jpg";
+            hash = "";
+          };
+          rose-pine-dawn = pkgs.fetchrul {
+            url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/rose-pine-dawn.jpg";
+            hash = "";
+          };
         };
       in
       {
@@ -33,12 +49,26 @@
         stylix = {
           overlays.enable = false;
           enable = true;
-          base16Scheme = "${pkgs.base16-schemes}/share/themes/${theme}.yaml";
-          image = themes."${theme}";
+          base16Scheme = "${pkgs.base16-schemes}/share/themes/${user.stylixTheme}.yaml";
+          image = themes."${user.stylixTheme}";
           polarity =
-            if (theme == "catppuccin-mocha" || theme == "gruvbox-dark") then
+            if
+              (
+                user.stylixTheme == "catppuccin-mocha"
+                || user.stylixTheme == "gruvbox-dark"
+                || user.stylixTheme == "tokyo-night-dark"
+                || user.stylixTheme == "rose-pine-moon"
+              )
+            then
               "dark"
-            else if (theme == "catppuccin-latte" || theme == "gruvbox-light") then
+            else if
+              (
+                user.stylixTheme == "catppuccin-latte"
+                || user.stylixTheme == "gruvbox-light"
+                || user.stylixTheme == "tokyo-night-light"
+                || user.stylixTheme == "rose-pine-dawn"
+              )
+            then
               "light"
             else
               null;
@@ -66,14 +96,14 @@
           icons = {
             enable = true;
             package =
-              if (theme == "gruvbox-dark" || theme == "gruvbox-light") then
+              if (user.stylixTheme == "gruvbox-dark" || user.stylixTheme == "gruvbox-light") then
                 pkgs.gruvbox-plus-icons
-              else if theme == "catppuccin-mocha" then
+              else if user.stylixTheme == "catppuccin-mocha" then
                 pkgs.catppuccin-papirus-folders.override {
                   flavor = "mocha";
                   accent = "mauve";
                 }
-              else if theme == "catppuccin-latte" then
+              else if user.stylixTheme == "catppuccin-latte" then
                 pkgs.catppuccin-papirus-folders.override {
                   flavor = "latte";
                   accent = "mauve";
@@ -81,16 +111,16 @@
               else
                 null;
             dark =
-              if theme == "gruvbox-dark" then
+              if user.stylixTheme == "gruvbox-dark" then
                 "Gruvbox-Plus-Dark"
-              else if theme == "catppuccin-mocha" then
+              else if user.stylixTheme == "catppuccin-mocha" then
                 "Papirus-Dark"
               else
                 null;
             light =
-              if theme == "gruvbox-light" then
+              if user.stylixTheme == "gruvbox-light" then
                 "Gruvbox-Plus-Light"
-              else if theme == "catppuccin-latte" then
+              else if user.stylixTheme == "catppuccin-latte" then
                 "Papirus-Light"
               else
                 null;
