@@ -6,6 +6,7 @@
       desktop.foot
       desktop.obsidian
       desktop.neovim
+      desktop.vscode
       desktop.noctalia
       desktop.environment
       desktop.essentials
@@ -13,7 +14,7 @@
       desktop.packages
       desktop.fish
       desktop.vcs
-      (extras.theme "catppuccin-macchiato")
+      (extras.theme "catppuccin-mocha")
     ];
   };
 }
