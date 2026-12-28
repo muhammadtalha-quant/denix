@@ -15,8 +15,16 @@
         type = "app";
         program = "${generator}/bin/copy-noctalia-nix";
         meta = {
-          description = "Copy Noctalia Config Found in Repository as Nix";
+          description = "Copy the contents of the in repository noctalia/config.toml as Nix";
         };
       };
+      apps.cptr = let script = pkgs.writeShellScriptBin "cptree" ''
+        cd ..
+        eza --tree --git | wl-copy
+      ''; in {
+            type = "app";
+            program = "${script}/bin/cptree";
+            meta.description = "Copy repository structure for docs when needed";
+          };
   };
 }
