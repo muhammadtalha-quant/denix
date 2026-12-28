@@ -9,6 +9,7 @@
         imports = [ inputs.nvf.homeModules.default ];
         programs.nvf = {
           enable = true;
+          enableManpages = true;
           settings.vim = {
             options = {
               splitbelow = true;
