@@ -23,7 +23,6 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 ├── flake.nix
 ├── LICENSE
 ├── modules
-│   ├── apps.nix
 │   ├── defaults.nix
 │   ├── definition.nix
 │   ├── desktop
