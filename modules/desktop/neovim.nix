@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  desktop.neovim = {
+  desktop.neovim = { user }: {
     homeManager =
       { lib, pkgs, ... }:
       let
@@ -72,16 +72,16 @@
                       pick = null;
                       keys = [
                         {
-                          icon = " ";
-                          key = "f";
-                          desc = "Find File";
-                          action = ":lua Snacks.dashboard.pick('files')";
-                        }
-                        {
                           icon = " ";
                           key = "n";
                           desc = "New File";
                           action = ":ene | startinsert";
+                        }
+                        {
+                          icon = " ";
+                          key = "f";
+                          desc = "Find File";
+                          action = ":lua Snacks.dashboard.pick('files')";
                         }
                         {
                           icon = " ";
@@ -109,6 +109,7 @@
                         ██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║
                         ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║
                         ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝
+                        !~* Welcome again, ${user.realName}! *~!
                       '';
                     };
                     sections = [
@@ -117,6 +118,10 @@
                         section = "keys";
                         indent = 2;
                         padding = 1;
+                      }
+                      {
+                        footer = "Made possible with NotAShelf/nvf";
+                        align = "center";
                       }
                     ];
                   };
