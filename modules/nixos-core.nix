@@ -111,6 +111,7 @@
             sops
             age
             zip
+            wget
             unzip
             git
           ];
