@@ -113,16 +113,7 @@
                     sections = [
                       { section = "header"; }
                       {
-                        icon = " ";
-                        title = "Start";
                         section = "keys";
-                        indent = 2;
-                        padding = 1;
-                      }
-                      {
-                        icon = " ";
-                        title = "Recent";
-                        section = "recent_files";
                         indent = 2;
                         padding = 1;
                       }
