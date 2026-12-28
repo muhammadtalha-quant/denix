@@ -1,4 +1,4 @@
-{ extras, desktop, ... }: {
+{ desktop, ... }: {
   den.aspects.swaywm-desktop = {
     includes = [
       desktop.sway
@@ -14,7 +14,7 @@
       desktop.packages
       desktop.fish
       desktop.vcs
-      (extras.theme "catppuccin-mocha")
+      desktop.stylix
     ];
   };
 }
