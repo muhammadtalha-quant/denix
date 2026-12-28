@@ -366,6 +366,13 @@
                 desc = "Save changes in buffer";
               }
               {
+                key = "<leader>q";
+                action = "function() vim.cmd(\"wqa\") end";
+                lua = true;
+                mode = "n";
+                desc = "Quit Neovim";
+              }
+              {
                 key = "<leader>w";
                 action = "function() vim.cmd(\"wa\") end";
                 lua = true;
