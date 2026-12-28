@@ -329,12 +329,31 @@
                 group = "QoLCmds";
                 callback = mkLuaInline ''
                   function()
-                      if vim.wo.number then
-                        vim.wo.relativenumber = false
-                      end
+                    if vim.wo.number then
+                      vim.wo.relativenumber = false
+                    end
                   end
                 '';
                 desc = "Enable absolute line numbers in insert mode";
+              }
+              {
+                event = [ "FileType" ];
+                group = "QoLCmds";
+                pattern = [
+                  "text"
+                  "plaintex"
+                  "typst"
+                  "gitcommit"
+                  "markdown"
+                  "quarto"
+                ];
+                callback = mkLuaInline ''
+                  function()
+                    vim.opt_local.wrap = true
+                    vim.opt_local.spell = true
+                  end
+                '';
+                desc = "Autowrap and Spellcheck on prose files";
               }
             ];
             keymaps = [
