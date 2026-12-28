@@ -10,7 +10,7 @@
         themes = {
           catppuccin-mocha = pkgs.fetchurl {
             url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/catppuccin-mocha.jpg";
-            hash = "sha256-1TnJAbwusArJRTv0dx6PEP/nk4fp5ivwDpNHc41doPA=";
+            hash = "sha256-tFjQMf4i4QAQmzpF0BjRvE78sndYOwgEr7p0gGJMDiI=";
           };
           catppuccin-latte = pkgs.fetchurl {
             url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/catppuccin-latte.jpg";
@@ -24,21 +24,21 @@
             url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/gruvbox-dark.jpg";
             hash = "sha256-j3MVGGwI2yWMt5UtBT60UCP9BNrUjAYOfJH0NHkOMY8=";
           };
-          tokyo-night-dark = pkgs.fetchrul {
+          tokyo-night-dark = pkgs.fetchurl {
             url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/tokyo-night-dark.jpg";
-            hash = "";
+            hash = "sha256-kW3P71M7uh0LSNiWIUXcX9H3P362kljR2xBr++ne+rU=";
           };
-          tokyo-night-light = pkgs.fetchrul {
+          tokyo-night-light = pkgs.fetchurl {
             url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/tokyo-night-light.jpg";
-            hash = "";
+            hash = "sha256-iZyGah3CXSAnfmy5iOuM+utXAH82AyyY817tuX7zDNY=";
           };
-          rose-pine-moon = pkgs.fetchrul {
+          rose-pine-moon = pkgs.fetchurl {
             url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/rose-pine-moon.jpg";
-            hash = "";
+            hash = "sha256-evTP3JPLTSWFiBGlS6FxLoKgpAQACRRkx7OXWq4zoEY=";
           };
-          rose-pine-dawn = pkgs.fetchrul {
+          rose-pine-dawn = pkgs.fetchurl {
             url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/rose-pine-dawn.jpg";
-            hash = "";
+            hash = "sha256-aj4NILCjAQp61y/YHYsioU8j1jYGNh5Eoj5Io/EtDdk=";
           };
         };
       in
