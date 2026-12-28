@@ -8,21 +8,21 @@
       }:
       let
         themes = {
-          catppuccin-macchiato = pkgs.fetchurl {
-            url = "https://github.com/muhammadtalha-quant/denix/releases/download/latest/catppuccin-macchiato.png";
-            hash = "sha256-NYSJAnfgIeMFEWk+PxlhHvepOP1NWui30lsDTncuNzo=";
+          catppuccin-mocha = pkgs.fetchurl {
+            url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/catppuccin-mocha.jpg";
+            hash = "sha256-1TnJAbwusArJRTv0dx6PEP/nk4fp5ivwDpNHc41doPA=";
           };
           catppuccin-latte = pkgs.fetchurl {
-            url = "https://github.com/muhammadtalha-quant/denix/releases/download/latest/catppuccin-latte.png";
-            hash = "sha256-zIYWPS/YrSLAzgqlEbfKsWhVFoYiBbQxPsWZvPzBkdk=";
+            url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/catppuccin-latte.jpg";
+            hash = "sha256-Tmq2XyFl95/JXS00Jz+8QIg7lcQ7YUnmMfru5tjXRvU=";
           };
-          gruvbox-light-medium = pkgs.fetchurl {
-            url = "https://github.com/muhammadtalha-quant/denix/releases/download/latest/gruvbox-light-medium.png";
-            hash = "sha256-6f+hvub5Lv2vi3Alf4W78FH8tPKL59rJ/aO+Hb2l78c=";
+          gruvbox-light = pkgs.fetchurl {
+            url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/gruvbox-light.jpg";
+            hash = "sha256-j8R0xa5QjuuG7ZA7fLwIGpjOYZP4ZR4bmUMezcEl1tQ=";
           };
-          gruvbox-dark-medium = pkgs.fetchurl {
-            url = "https://github.com/muhammadtalha-quant/denix/releases/download/latest/gruvbox-dark-medium.png";
-            hash = "sha256-pXlwsQrcfIXFMoLBAvViaStQY/BozRuLHLgxoAbu0SI=";
+          gruvbox-dark = pkgs.fetchurl {
+            url = "https://github.com/muhammadtalha-quant/denix/releases/download/wallpapers/gruvbox-dark.jpg";
+            hash = "sha256-j3MVGGwI2yWMt5UtBT60UCP9BNrUjAYOfJH0NHkOMY8=";
           };
         };
       in
@@ -36,9 +36,9 @@
           base16Scheme = "${pkgs.base16-schemes}/share/themes/${theme}.yaml";
           image = themes."${theme}";
           polarity =
-            if (theme == "catppuccin-macchiato" || theme == "gruvbox-dark-medium") then
+            if (theme == "catppuccin-mocha" || theme == "gruvbox-dark") then
               "dark"
-            else if (theme == "catppuccin-latte" || theme == "gruvbox-light-medium") then
+            else if (theme == "catppuccin-latte" || theme == "gruvbox-light") then
               "light"
             else
               null;
@@ -66,11 +66,11 @@
           icons = {
             enable = true;
             package =
-              if (theme == "gruvbox-dark-medium" || theme == "gruvbox-light-medium") then
+              if (theme == "gruvbox-dark" || theme == "gruvbox-light") then
                 pkgs.gruvbox-plus-icons
-              else if theme == "catppuccin-macchiato" then
+              else if theme == "catppuccin-mocha" then
                 pkgs.catppuccin-papirus-folders.override {
-                  flavor = "macchiato";
+                  flavor = "mocha";
                   accent = "mauve";
                 }
               else if theme == "catppuccin-latte" then
@@ -81,14 +81,14 @@
               else
                 null;
             dark =
-              if theme == "gruvbox-dark-medium" then
+              if theme == "gruvbox-dark" then
                 "Gruvbox-Plus-Dark"
-              else if theme == "catppuccin-macchiato" then
+              else if theme == "catppuccin-mocha" then
                 "Papirus-Dark"
               else
                 null;
             light =
-              if theme == "gruvbox-light-medium" then
+              if theme == "gruvbox-light" then
                 "Gruvbox-Plus-Light"
               else if theme == "catppuccin-latte" then
                 "Papirus-Light"
@@ -105,6 +105,7 @@
     homeManager.stylix.targets = {
       sway.useWallpaper = false;
       gtk.extraCss = "* { border-radius: 0; }";
+      nvf.plugin = "mini-base16";
     };
   };
 }
