@@ -39,7 +39,7 @@
         };
         zellij = {
           enable = true;
-          extraConfing = ''
+          extraConfig = ''
             plugins {
               about location="zellij:about"
                 compact-bar location="zellij:bars" {
