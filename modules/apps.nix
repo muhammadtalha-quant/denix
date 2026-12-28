@@ -19,7 +19,6 @@
         };
       };
       apps.cptr = let script = pkgs.writeShellScriptBin "cptree" ''
-        cd ..
         eza --tree --git | wl-copy
       ''; in {
             type = "app";
