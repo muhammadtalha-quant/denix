@@ -108,20 +108,26 @@
                   flavor = "latte";
                   accent = "mauve";
                 }
+              else if (user.stylixTheme == "tokyo-night-dark" || user.stylixTheme == "tokyo-night-light") then
+                pkgs.papirus-icon-theme.override { color = "blue"; }
+              else if (user.stylixTheme == "rose-pine-moon" || user.stylixTheme == "rose-pine-dawn") then
+                pkgs.rose-pine-icon-theme
               else
                 null;
             dark =
               if user.stylixTheme == "gruvbox-dark" then
                 "Gruvbox-Plus-Dark"
-              else if user.stylixTheme == "catppuccin-mocha" then
+              else if (user.stylixTheme == "catppuccin-mocha" || user.stylixTheme == "tokyo-night-dark") then
                 "Papirus-Dark"
               else
                 null;
             light =
               if user.stylixTheme == "gruvbox-light" then
                 "Gruvbox-Plus-Light"
-              else if user.stylixTheme == "catppuccin-latte" then
+              else if (user.stylixTheme == "catppuccin-latte" || user.stylixTheme == "tokyo-night-light") then
                 "Papirus-Light"
+              else if (user.stylixTheme == "rose-pine-dawn" || user.stylixTheme == "rose-pine-moon") then
+                user.stylixTheme
               else
                 null;
           };
