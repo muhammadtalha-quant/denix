@@ -414,6 +414,36 @@
                 desc = "Save changes in buffer";
               }
               {
+                  key = "<C-d>";
+                  action = ''
+                    function()
+                        local marks = nvim.api.nvim_buf_get_extmarks(0, 'nvim.multicursor', 0, -1, {})
+                          if #marks == 0 then
+                            local word = nvim.fn.expand("<cword>")
+                            if word == "" then
+                              return
+                            end
+                            nvim.fn.setreg("/", "\\<" .. nvim.fn.escape(word, "\\") .. "\\>")
+                            nvim.cmd.nohlsearch()
+                          end
+                        
+                          local pos = vim.api.nvim_win_get_cursor(0)
+                          vim.api.nvim_buf_set_extmark(0, mc_ns, pos[1] - 1, pos[2], {})
+                        
+                          vim.fn.search(vim.fn.getreg("/"), "w")
+                    end
+                  '';
+                  lua = true;
+                  mode = [ "n" "x" ];
+                  desc = "Add cursor at next occurence";
+              }
+              {
+                 key = "<Esc>";
+                 action = ":noh";
+                 mode = [ "n" "i" "v" "x"];
+                 desc = "Clear highlights";
+              }
+              {
                 key = "<leader>q";
                 action = "function() vim.cmd(\"wqa\") end";
                 lua = true;
