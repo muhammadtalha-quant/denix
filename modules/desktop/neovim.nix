@@ -444,9 +444,10 @@
               }
               {
                  key = "<Esc>";
-                 action = "function() vim.cmd('nohlsearch') end";
+                 action = "function() vim.cmd('nohlsearch') return '<Esc>' end";
                  mode = [ "n" "x"];
                  lua = true;
+                 expr = true;
                  desc = "Clear highlights";
               }
               {
