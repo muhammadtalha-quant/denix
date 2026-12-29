@@ -15,7 +15,7 @@
               splitbelow = true;
               splitright = true;
               termguicolors = true;
-              tm = 500;
+              tm = 1500;
               updatetime = 300;
               shiftwidth = 4;
               tabstop = 4;
