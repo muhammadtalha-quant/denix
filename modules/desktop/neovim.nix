@@ -320,7 +320,7 @@
                 desc = "Highlight yanked text";
                 callback = mkLuaInline ''
                   function()
-                      vim.highlight.on_yank({ timeout = 150 })
+                      vim.hl.hl_op({ timeout = 150 })
                   end
                 '';
               }
