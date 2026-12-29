@@ -4,6 +4,7 @@
       { lib, pkgs, ... }:
       let
         mkLuaInline = lib.generators.mkLuaInline;
+        dag = inputs.nvf.lib.nvim.dag;
       in
       {
         imports = [ inputs.nvf.homeModules.default ];
