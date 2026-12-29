@@ -416,20 +416,21 @@
               }
               {
                  key = "<Esc>";
-                 action = ":noh";
-                 mode = [ "n" "i" "v" "x"];
+                 action = "function() vim.cmd('nohlsearch') end";
+                 mode = [ "n" "x"];
+                 lua = true;
                  desc = "Clear highlights";
               }
               {
                 key = "<leader>q";
-                action = "function() vim.cmd(\"wqa\") end";
+                action = "function() vim.cmd('wqa') end";
                 lua = true;
                 mode = "n";
                 desc = "Quit Neovim";
               }
               {
                 key = "<leader>w";
-                action = "function() vim.cmd(\"wa\") end";
+                action = "function() vim.cmd('wa') end";
                 lua = true;
                 mode = "n";
                 desc = "Save changes in all buffer";
