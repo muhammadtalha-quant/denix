@@ -1,7 +1,6 @@
-{
+mkLuaInline: {
   icons.enable = true;
   indentscope.enable = true;
-  input.enable = true;
   move.enable = true;
   ai.enable = true;
   animate.enable = true;
@@ -34,19 +33,14 @@
       hex_color = mkLuaInline "require('mini.hipatterns').gen_highlighter.hex_color()";
     };
   };
+  notify.enable = true;
   surround.enable = true;
   statusline.enable = true;
-  statuscolumn.enable = true;
   starter.enable = true;
   sessions.enable = true;
-  snippets = {
-    enable = true;
-  };
   tabline.enable = true;
   trailspace.enable = true;
-  cmdline.enable = true;
   comment.enable = true;
-  completion.enable = true;
   cursorword.enable = true;
   visits.enable = true;
   clue = {
