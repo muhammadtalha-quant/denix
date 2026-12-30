@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  desktop.neovim = { user }: {
+  desktop.neovim = {
     homeManager =
       { lib, pkgs, ... }:
       let
