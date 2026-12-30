@@ -425,66 +425,6 @@
                 desc = "Autowrap and Spellcheck on prose files";
               }
             ];
-            keymaps = [
-              # core workflow
-              {
-                key = "<C-s>";
-                action = ''
-                  function()
-                    vim.cmd("write")
-                    vim.cmd.stopinsert()
-                  end
-                '';
-                lua = true;
-                mode = [
-                  "n"
-                  "i"
-                ];
-                desc = "Save changes in buffer";
-              }
-              {
-                 key = "<Esc>";
-                 action = "function() vim.cmd('nohlsearch') return '<Esc>' end";
-                 mode = [ "n" "x"];
-                 lua = true;
-                 expr = true;
-                 desc = "Clear highlights";
-              }
-              {
-                key = "<leader>q";
-                action = "function() vim.cmd('wqa') end";
-                lua = true;
-                mode = "n";
-                desc = "Quit Neovim";
-              }
-              {
-                key = "<leader>w";
-                action = "function() vim.cmd('wa') end";
-                lua = true;
-                mode = "n";
-                desc = "Save changes in all buffer";
-              }
-              # snacks.picker ==> snacks global defaults
-              {
-                key = "<leader><space>";
-                action = "function() Snacks.picker.smart() end";
-                desc = "Smart Find Files";
-                lua = true;
-                mode = "n";
-              }
-              {
-                key = "<leader>,";
-                action = "function() Snacks.picker.buffers() end";
-                desc = "Buffers";
-                lua = true;
-                mode = "n";
-              }
-              {
-                key = "<leader>/";
-                action = "function() Snacks.picker.grep() end";
-                desc = "Grep";
-                lua = true;
-                mode = "n";
               }
               {
                 key = "<leader>:";
