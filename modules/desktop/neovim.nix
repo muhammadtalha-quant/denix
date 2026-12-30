@@ -31,10 +31,11 @@
               };
             };
             git.gitsigns.enable = true;
-            mini = import ./_nvf/mini.nix;
+
+            mini = import ./_nvf/mini.nix mkLuaInline;
             keymaps = import ./_nvf/keymaps.nix;
             augroups = import ./_nvf/augroups.nix;
-            autocmds = import ./_nvf/autocmds.nix;
+            autocmds = import ./_nvf/autocmds.nix mkLuaInline;
           };
         };
       };
