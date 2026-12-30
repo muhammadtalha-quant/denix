@@ -1,4 +1,4 @@
-[
+mkLuaInline: [
   {
     event = [
       "BufLeave"
