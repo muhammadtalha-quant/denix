@@ -30,7 +30,8 @@
                 virtual_lines = true;
               };
             };
-            git.gitsigns.enable = true;
+            git.enable = true;
+            statusline.lualine.enable = true;
             lsp = {
               enable = true;
               formatOnSave = true;
@@ -40,6 +41,23 @@
             };
             autocomplete.blink-cmp = {
               enable = true;
+              setupOpts = {
+                appearance.nerd_font_variant = "mono";
+                completion.menu.draw = {
+                  columns = mkLuaInline ''
+                    {
+                      { "kind_icon" },
+                      { "label", "label_description", gap = 1 },
+                      { "kind" },
+                    }
+                  '';
+                  components.kind.text = mkLuaInline ''
+                    function(ctx)
+                       return "[" .. ctx.kind .. "]"
+                    end
+                  '';
+                };
+              };
               friendly-snippets.enable = true;
             };
             utility = {
