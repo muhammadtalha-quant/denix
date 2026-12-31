@@ -31,7 +31,17 @@
               };
             };
             git.gitsigns.enable = true;
-
+            lsp = {
+              enable = true;
+              formatOnSave = true;
+              inlayHints.enable = true;
+              nvim-docs-view.enable = true;
+              otter-nvim.enable = true;
+            };
+            autocomplete.blink-cmp = {
+              enable = true;
+              friendly-snippets.enable = true;
+            };
             mini = import ./_nvf/mini.nix mkLuaInline;
             keymaps = import ./_nvf/keymaps.nix;
             augroups = import ./_nvf/augroups.nix;
