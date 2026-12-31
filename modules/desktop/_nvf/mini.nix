@@ -27,7 +27,6 @@ mkLuaInline: {
   };
   surround.enable = true;
   tabline.enable = true;
-  trailspace.enable = true;
   comment.enable = true;
   cursorword.enable = true;
 }

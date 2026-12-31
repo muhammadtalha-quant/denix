@@ -4,8 +4,6 @@
     key = "<C-s>";
     action = ''
       function()
-        MiniTrailspace.trim()
-        MiniTrailspace.trim_last_lines()
         vim.cmd('w')
       end
     '';
@@ -31,8 +29,6 @@
     key = "<leader>q";
     action = ''
       function()
-          MiniTrailspace.trim()
-          MiniTrailspace.trim_last_lines()
           vim.cmd('wqa')
       end'';
     lua = true;
@@ -43,8 +39,6 @@
     key = "<leader>w";
     action = ''
       function()
-          MiniTrailspace.trim()
-          MiniTrailspace.trim_last_lines()
           vim.cmd('wa')
       end'';
     lua = true;
