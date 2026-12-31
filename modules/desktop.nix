@@ -6,7 +6,6 @@
       desktop.foot
       desktop.obsidian
       desktop.neovim
-      desktop.vscode
       desktop.noctalia
       desktop.environment
       desktop.essentials
