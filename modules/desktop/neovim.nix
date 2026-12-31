@@ -30,7 +30,10 @@
                 virtual_lines = true;
               };
             };
-            git.enable = true;
+            git = { 
+                gitsigns.enable = true;
+                git-conflict.enable = true;
+            };
             statusline.lualine.enable = true;
             lsp = {
               enable = true;
