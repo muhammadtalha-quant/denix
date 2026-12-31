@@ -25,8 +25,6 @@
               enable = true;
               ui.enable = true;
             };
-            statusline.lualine.enable = true;
-            visuals.rainbow-delimiters.enable = true;
             diagnostics = {
               enable = true;
               config = {
