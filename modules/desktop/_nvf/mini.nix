@@ -1,5 +1,6 @@
 mkLuaInline: {
   statusline.enable = true;
+  icons.enable = true;
   move.enable = true;
   ai.enable = true;
   bracketed.enable = true;
