@@ -1,6 +1,12 @@
 [
   # core workflow
   {
+    key = "gx";
+    action = "";
+    mode = "n";
+    desc = "";
+  }
+  {
     key = "<C-s>";
     action = ''
       function()

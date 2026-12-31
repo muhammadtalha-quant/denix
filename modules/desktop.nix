@@ -13,7 +13,7 @@
       desktop.packages
       desktop.fish
       desktop.vcs
-      desktop.stylix
+      desktop.theme
     ];
   };
 }

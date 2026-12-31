@@ -1,6 +1,6 @@
 { inputs, ... }:
 {
-  desktop.stylix = { user, ... }: {
+  desktop.theme = { user, ... }: {
     nixos =
       {
         pkgs,
@@ -138,9 +138,5 @@
           };
         };
       };
-    homeManager.stylix.targets = {
-      sway.useWallpaper = false;
-      gtk.extraCss = "* { border-radius: 0; }";
-    };
   };
 }
