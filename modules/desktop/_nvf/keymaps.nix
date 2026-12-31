@@ -33,7 +33,7 @@
       function()
           MiniTrailspace.trim()
           MiniTrailspace.trim_last_lines()
-          vim.cmd('wqa') 
+          vim.cmd('wqa')
       end'';
     lua = true;
     mode = "n";
@@ -45,7 +45,7 @@
       function()
           MiniTrailspace.trim()
           MiniTrailspace.trim_last_lines()
-          vim.cmd('wa') 
+          vim.cmd('wa')
       end'';
     lua = true;
     mode = "n";

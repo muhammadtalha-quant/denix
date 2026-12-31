@@ -1,15 +1,10 @@
 mkLuaInline: {
   icons.enable = true;
-  indentscope.enable = true;
   move.enable = true;
   ai.enable = true;
-  animate.enable = true;
   bracketed.enable = true;
-  bufremove.enable = true;
   basics.enable = true;
   extra.enable = true;
-  pick.enable = true;
-  files.enable = true;
   pairs.enable = true;
   hipatterns = {
     enable = true;
@@ -33,16 +28,12 @@ mkLuaInline: {
       hex_color = mkLuaInline "require('mini.hipatterns').gen_highlighter.hex_color()";
     };
   };
-  notify.enable = true;
   surround.enable = true;
   statusline.enable = true;
-  starter.enable = true;
-  sessions.enable = true;
   tabline.enable = true;
   trailspace.enable = true;
   comment.enable = true;
   cursorword.enable = true;
-  visits.enable = true;
   clue = {
     enable = true;
     setupOpts = {
