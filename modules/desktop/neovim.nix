@@ -7,6 +7,7 @@
         inherit (inputs.nvf.lib.nvim) dag;
       in
       {
+        stylix.targets.nvf.plugin = "mini-base16";
         imports = [ inputs.nvf.homeModules.default ];
         programs.nvf = {
           enable = true;
@@ -30,8 +31,8 @@
               config = {
                 signs = true;
                 underline = true;
-                virtual_text = false;
-                virtual_lines = true;
+                virtual_text = true;
+                virtual_lines = false;
               };
             };
             git = {
