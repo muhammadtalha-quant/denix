@@ -74,8 +74,8 @@
           };
 
           gaps = {
-            inner = 5;
-            outer = 10;
+            inner = 2;
+            outer = 3;
           };
 
           input = {
@@ -142,7 +142,7 @@
             "Mod4+Return" = "exec footclient";
             "Mod4+b" = "exec google-chrome";
             "Mod4+e" = "exec luciole";
-            "Mod4+c" = "exec nvim";
+            "Mod4+c" = "exec footclient -a neovim -E nvim";
             "Mod4+n" = "exec obsidian";
             "Mod4+semicolon" = "exec localsend_app";
 
