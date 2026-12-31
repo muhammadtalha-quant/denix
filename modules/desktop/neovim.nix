@@ -12,6 +12,9 @@
           enable = true;
           settings.vim = {
             options = import ./_nvf/opts.nix;
+            luaConfigRC = {
+              lspProgressTbl = import ./_nvf/luaConfigRC/lsp_progress_tbl.nix dag;
+            };
             clipboard = {
               enable = true;
               providers.wl-copy.enable = true;
@@ -30,9 +33,9 @@
                 virtual_lines = true;
               };
             };
-            git = { 
-                gitsigns.enable = true;
-                git-conflict.enable = true;
+            git = {
+              gitsigns.enable = true;
+              git-conflict.enable = true;
             };
             statusline.lualine.enable = true;
             lsp = {
