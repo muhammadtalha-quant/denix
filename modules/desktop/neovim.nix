@@ -24,6 +24,7 @@
               enable = true;
               ui.enable = true;
             };
+            visuals.rainbow-delimiters.enable = true;
             diagnostics = {
               enable = true;
               config = {
