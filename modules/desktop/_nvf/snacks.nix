@@ -64,7 +64,6 @@ mkLuaInline: name: {
     explorer.enabled = true;
     indent.enabled = true;
     input.enabled = true;
-    git.enabled = true;
     notifier = {
       enabled = true;
       timeout = 3000;
