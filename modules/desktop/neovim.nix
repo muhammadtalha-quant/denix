@@ -37,7 +37,6 @@
               gitsigns.enable = true;
               git-conflict.enable = true;
             };
-            statusline.lualine.enable = true;
             lsp = {
               enable = true;
               formatOnSave = true;
