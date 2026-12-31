@@ -65,7 +65,6 @@ mkLuaInline: name: {
     indent.enabled = true;
     input.enabled = true;
     git.enabled = true;
-    lazygit.enabled = true;
     notifier = {
       enabled = true;
       timeout = 3000;
@@ -94,6 +93,7 @@ mkLuaInline: name: {
         linebreak = true;
       };
     };
+    bufdelete.enabled = true;
     quickfile.enabled = true;
     scope.enabled = true;
     scroll.enabled = true;
