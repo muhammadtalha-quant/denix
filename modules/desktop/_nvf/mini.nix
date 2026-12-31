@@ -2,7 +2,6 @@ mkLuaInline: {
   statusline.enable = true;
   icons.enable = true;
   move.enable = true;
-  map.enable = true;
   ai.enable = true;
   bracketed.enable = true;
   pairs.enable = true;
