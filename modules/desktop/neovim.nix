@@ -1,10 +1,10 @@
 { inputs, ... }: {
-  desktop.neovim = {
+  desktop.neovim = { user }: {
     homeManager =
       { lib, pkgs, ... }:
       let
-        mkLuaInline = lib.generators.mkLuaInline;
-        dag = inputs.nvf.lib.nvim.dag;
+        inherit (lib.generators) mkLuaInline;
+        inherit (inputs.nvf.lib.nvim) dag;
       in
       {
         imports = [ inputs.nvf.homeModules.default ];
@@ -41,6 +41,9 @@
             autocomplete.blink-cmp = {
               enable = true;
               friendly-snippets.enable = true;
+            };
+            utility = {
+              snacks-nvim = import ./_nvf/snacks.nix mkLuaInline user.realName;
             };
             mini = import ./_nvf/mini.nix mkLuaInline;
             keymaps = import ./_nvf/keymaps.nix;
