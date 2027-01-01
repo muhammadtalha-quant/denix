@@ -1028,6 +1028,7 @@
             templates = {
               builtin_ids = [
                 "luciole"
+                "cava"
               ];
               community_ids = [ ];
               enable_builtin_templates = true;
