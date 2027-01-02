@@ -28,7 +28,15 @@ mkLuaInline: {
     };
   };
   surround.enable = true;
-  tabline.enable = true;
+  tabline = {
+    enable = true;
+    setupOpts.format = mkLuaInline ''
+      function(buf_id, label)
+          local suffix = vim.bo[buf_id].modified and "* " or ""
+          return require('mini.tabline').default_format(buf_id, label) .. suffix
+      end
+    '';
+  };
   comment.enable = true;
   cursorword.enable = true;
   clue = {
