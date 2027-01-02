@@ -1,11 +1,11 @@
-{ extras, desktop, ... }: {
+{ desktop, ... }: {
   den.aspects.swaywm-desktop = {
     includes = [
       desktop.sway
       desktop.xdg
-      desktop.foot
+      desktop.kitty
       desktop.obsidian
-      desktop.vscode
+      desktop.neovim
       desktop.noctalia
       desktop.environment
       desktop.essentials
@@ -13,7 +13,7 @@
       desktop.packages
       desktop.fish
       desktop.vcs
-      (extras.theme "catppuccin-macchiato")
+      desktop.theme
     ];
   };
 }

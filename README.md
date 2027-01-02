@@ -23,7 +23,6 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 ├── flake.nix
 ├── LICENSE
 ├── modules
-│   ├── apps.nix
 │   ├── defaults.nix
 │   ├── definition.nix
 │   ├── desktop
@@ -36,10 +35,12 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 │   │   ├── essentials.nix
 │   │   ├── fish.nix
 │   │   ├── foot.nix
+│   │   ├── neovim.nix
 │   │   ├── noctalia.nix
 │   │   ├── obsidian.nix
 │   │   ├── packages.nix
 │   │   ├── services.nix
+│   │   ├── stylix.nix
 │   │   ├── sway.nix
 │   │   ├── vcs.nix
 │   │   ├── vscode.nix
@@ -49,7 +50,6 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 │   │   └── ext4-simple.nix
 │   ├── entry.nix
 │   ├── extras
-│   │   ├── theme.nix
 │   │   └── virtualisation.nix
 │   ├── hosts
 │   │   ├── hp-probook-430g2.json
@@ -67,7 +67,6 @@ Configurations are organized as reusable aspects and namespaces  under `modules/
 │   └── users
 │       └── muhammadtalha.nix
 └── README.md
-
 ```
 
 ## Some Commands

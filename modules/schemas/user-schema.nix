@@ -29,6 +29,21 @@
           type = lib.types.nullOr lib.types.str;
           default = null;
         };
+        stylixTheme = lib.mkOption {
+          type = lib.types.nullOr (
+            lib.types.enum [
+              "catppuccin-mocha"
+              "catppuccin-latte"
+              "gruvbox-dark"
+              "gruvbox-light"
+              "tokyo-night-dark"
+              "tokyo-night-light"
+              "rose-pine-moon"
+              "rose-pine-dawn"
+            ]
+          );
+          default = null;
+        };
       };
     };
 }
