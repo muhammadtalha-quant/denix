@@ -9,13 +9,16 @@
         gpu-screen-recorder.enable = true;
       };
     };
-    homeManager = { lib, ... }: {
+    homeManager = { lib, pkgs, ... }: {
       programs = {
         eza = {
           enable = true;
           enableFishIntegration = true;
         };
-        mpv.enable = true;
+        mpv = {
+          enable = true;
+          scripts = [ pkgs.mpvScripts.mpris ];
+        };
         fd.enable = true;
         bat.enable = true;
         starship = {
