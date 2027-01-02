@@ -56,6 +56,7 @@
         };
         services = {
           dbus.enable = true;
+          envfs.enable = host.withFHSCompat;
           fail2ban = {
             enable = host.enableOpenSSH;
             maxretry = 3;
@@ -82,23 +83,28 @@
           };
         };
 
-        programs.nix-ld.enable = host.withFHSCompat;
-        services.envfs.enable = host.withFHSCompat;
-
         hardware = {
           enableAllFirmware = true;
           enableAllHardware = true;
         };
-        programs.nh = {
-          enable = true;
-          flake = host.flakePath;
-          clean = {
+        programs = {
+          nh = {
             enable = true;
-            dates = "Mon *-*-* 09:00:00";
-            extraArgs = "--keep 3 --keep-since 7d";
+            flake = host.flakePath;
+            clean = {
+              enable = true;
+              dates = "Mon *-*-* 09:00:00";
+              extraArgs = "--keep 3 --keep-since 7d";
+            };
+          };
+          vim.enable = lib.mkDefault true;
+          nix-ld.enable = host.withFHSCompat;
+          ssh = {
+            startAgent = true;
+            agentTimeout = "4h";
           };
         };
-        programs.vim.enable = lib.mkDefault true;
+
         environment = {
           sessionVariables = {
             LANG = host.langLocale;
