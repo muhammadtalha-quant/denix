@@ -8,7 +8,7 @@ vim.lsp.config['nix_ls'] = {
     },
     settings = {
         formatting = {
-            command = "nixfmt"
+            command = "nixfmt - --indent=4"
         },
         nixd = {
             nixpkgs = {

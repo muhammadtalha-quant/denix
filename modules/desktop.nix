@@ -3,7 +3,7 @@
     includes = [
       desktop.sway
       desktop.xdg
-      desktop.foot
+      desktop.kitty
       desktop.obsidian
       desktop.neovim
       desktop.noctalia
