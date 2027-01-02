@@ -1,10 +1,10 @@
 {
   desktop.kitty = {
-    homeManager = {
+    homeManager = { lib, ... }: {
       programs = {
-        foot.enable = true;
         kitty = {
           enable = true;
+          font.size = lib.mkForce 14;
           shellIntegration.enableFishIntegration = true;
           enableGitIntegration = true;
           settings = {
@@ -18,12 +18,11 @@
             cursor_shape = "beam";
             cursor_blink_interval = "0.5";
             cursor_stop_blinking_after = 0;
-            cursor_trail = 3;
-            cursor_trail_decay = "0.1 0.3";
-            cursor_trail_start_threshold = 2;
+            cursor_trail = 1;
 
             mouse_hide_wait = -1;
-
+            scrollback = "never";
+            enable_audio_bell = false;
             scrollback_lines = 100000;
             wheel_scroll_multiplier = "3.0";
             open_url_with = "xdg-open";

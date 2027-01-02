@@ -33,13 +33,17 @@
   }
   {
     key = "<leader>q";
-    action = ''
-      function()
-          vim.cmd('wqa')
-      end'';
+    action = "function() Snacks.bufdelete() end";
     lua = true;
     mode = "n";
-    desc = "Quit Neovim";
+    desc = "Quick Buffer Close";
+  }
+  {
+    key = "<leader>Q";
+    action = "function() vim.cmd('wqa') end";
+    lua = true;
+    mode = "n";
+    desc = "Close Neovim (Save Changes)";
   }
   {
     key = "<leader>w";
@@ -336,6 +340,13 @@
   }
   {
     key = "<leader>un";
+    action = "function() Snacks.notifier.hide() end";
+    desc = "Dismiss All Notifications";
+    mode = "n";
+    lua = true;
+  }
+  {
+    key = "<leader>gg";
     action = "function() Snacks.notifier.hide() end";
     desc = "Dismiss All Notifications";
     mode = "n";
