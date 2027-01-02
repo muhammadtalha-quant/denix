@@ -12,14 +12,13 @@
             confirm_os_window_close = 0;
             window_padding_width = 10;
             placement_strategy = "center";
-
             dynamic_background_opacity = false;
-
             cursor_shape = "beam";
             cursor_blink_interval = "0.5";
             cursor_stop_blinking_after = 0;
-            cursor_trail = 1;
-
+            cursor_trail = 3;
+            cursor_trail_decay = "0.1 0.35";
+            cursor_trail_start_threshold = 2;
             mouse_hide_wait = -1;
             scrollback = "never";
             enable_audio_bell = false;
@@ -28,12 +27,9 @@
             open_url_with = "xdg-open";
             url_style = "curly";
             detect_urls = true;
-
             notify_on_cmd_finish = "unfocused 10.0";
-
             tab_bar_style = "hidden";
           };
-
           keybindings = {
             "ctrl+shift+c" = "copy_to_clipboard";
             "ctrl+shift+v" = "paste_from_clipboard";
