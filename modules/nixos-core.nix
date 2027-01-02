@@ -99,10 +99,6 @@
           };
           vim.enable = lib.mkDefault true;
           nix-ld.enable = host.withFHSCompat;
-          ssh = {
-            startAgent = true;
-            agentTimeout = "4h";
-          };
         };
 
         environment = {
